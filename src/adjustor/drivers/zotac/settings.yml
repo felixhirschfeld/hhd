@@ -1,0 +1,44 @@
+title: Zotac TDP
+type: container
+tags: [hide-title]
+hint: >-
+  Uses the Zotac platform driver to set the device power profile and custom TDP.
+children:
+  tdp:
+    type: mode
+    title: TDP Mode
+    default: balanced
+    modes:
+      quiet:
+        type: container
+        title: Low Power
+        unit:
+      balanced:
+        type: container
+        title: Balanced
+        unit:
+      performance:
+        type: container
+        title: Performance
+        unit:
+      custom:
+        type: container
+        title: Custom
+        unit: → 28W
+        children:
+          tdp:
+            type: int
+            title: TDP
+            hint: >-
+              Applies the same watt value to the Zotac sustained, short, and fast
+              power limits.
+            min: 0
+            max: 28
+            step: 1
+            default: 12
+            unit: W
+
+  sys_tdp:
+    type: display
+    title: " "
+    tags: []

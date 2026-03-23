@@ -249,6 +249,7 @@ def autodetect(existing: Sequence[HHDPlugin]) -> Sequence[HHDPlugin]:
     from .drivers.smu import SmuDriverPlugin, SmuQamPlugin
     from .drivers.gpu import GpuPlugin
     from .drivers.battery import BatteryPlugin
+    from .drivers.zotac import ZotacDriverPlugin
 
     drivers = []
     with open("/sys/devices/virtual/dmi/id/product_name") as f:
@@ -299,6 +300,15 @@ def autodetect(existing: Sequence[HHDPlugin]) -> Sequence[HHDPlugin]:
             min_tdp = v["min_tdp"]
             max_tdp = v["max_tdp"]
             break
+
+    zotac = ZotacDriverPlugin.autodetect(prod, board)
+    if zotac:
+        drivers.append(zotac)
+        drivers_matched = True
+        use_acpi_call = False
+        min_tdp = zotac.min_tdp
+        default_tdp = zotac.default_tdp
+        max_tdp = zotac.max_tdp
 
     if os.environ.get("HHD_ADJ_DEBUG") or os.environ.get("HHD_ENABLE_SMU"):
         drivers_matched = False
